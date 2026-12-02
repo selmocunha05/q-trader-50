@@ -361,7 +361,66 @@ st.line_chart(
     history,
     use_container_width=True
 )
+Python
+# ANÁLISE TÉCNICA
+st.subheader("📊 Análise técnica")
 
+mm20 = history.rolling(20).mean()
+mm50 = history.rolling(50).mean()
+
+indicadores = pd.DataFrame({
+    "Fecho": history,
+    "MM20": mm20,
+    "MM50": mm50
+}).dropna()
+
+st.write("Evolução da cotação e médias móveis")
+st.line_chart(indicadores, use_container_width=True)
+
+# RSI
+variacao = history.diff()
+ganhos = variacao.clip(lower=0)
+perdas = -variacao.clip(upper=0)
+
+media_ganhos = ganhos.ewm(
+    alpha=1/14, min_periods=14, adjust=False
+).mean()
+
+media_perdas = perdas.ewm(
+    alpha=1/14, min_periods=14, adjust=False
+).mean()
+
+rs = media_ganhos / media_perdas.replace(0, np.nan)
+rsi = 100 - (100 / (1 + rs))
+rsi = rsi.mask(media_perdas.eq(0), 100)
+
+st.write("Indicador RSI (14 dias)")
+st.line_chart(rsi.dropna(), use_container_width=True)
+
+# INTERPRETAÇÃO
+if len(indicadores) > 0 and not pd.isna(rsi.iloc[-1]):
+    ultimo_fecho = history.iloc[-1]
+    ultima_mm20 = mm20.iloc[-1]
+    ultima_mm50 = mm50.iloc[-1]
+    ultimo_rsi = rsi.iloc[-1]
+
+    st.metric("RSI", f"{ultimo_rsi:.2f}")
+
+    if ultimo_fecho > ultima_mm20 > ultima_mm50:
+        st.success("Tendência positiva")
+    elif ultimo_fecho < ultima_mm20 < ultima_mm50:
+        st.error("Tendência negativa")
+    else:
+        st.info("Tendência sem confirmação")
+
+    if ultimo_rsi > 70:
+        st.warning("RSI elevado: zona habitualmente considerada sobrecomprada")
+    elif ultimo_rsi < 30:
+        st.warning("RSI baixo: zona habitualmente considerada sobrevendida")
+    else:
+        st.info("RSI em zona intermédia")
+else:
+    st.info("Dados históricos insuficientes para calcular os indicadores.")
 
 # NOTAS
 
