@@ -361,7 +361,7 @@ st.line_chart(
     history,
     use_container_width=True
 )
-Python
+
 # ANÁLISE TÉCNICA
 st.subheader("📊 Análise técnica")
 
