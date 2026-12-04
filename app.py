@@ -218,7 +218,7 @@ def metrics(frame):
         "RSI (14)": round(float(rsi.iloc[i]), 2),
         "MACD": round(float(macd.iloc[i]), 4),
         "Momentum 20d (%)": round(float(momentum.iloc[i]), 2),
-        "Pontuação educativa": score
+        Q-TRADER SCORE
     }
 
 
@@ -324,7 +324,7 @@ for tab, name in zip(
             ].copy()
 
         view = view.sort_values(
-            ["Pontuação educativa", "Símbolo"],
+            ["Q-TRADER SCORE", "Símbolo"],
             ascending=[False, True]
         )
 
