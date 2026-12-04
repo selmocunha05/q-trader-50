@@ -218,7 +218,7 @@ def metrics(frame):
         "RSI (14)": round(float(rsi.iloc[i]), 2),
         "MACD": round(float(macd.iloc[i]), 4),
         "Momentum 20d (%)": round(float(momentum.iloc[i]), 2),
-        Q-TRADER SCORE
+                    "Q-TRADER SCORE": score
     }
 
 
