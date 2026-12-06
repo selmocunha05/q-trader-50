@@ -327,7 +327,12 @@ for tab, name in zip(
             ["Q-TRADER SCORE", "Símbolo"],
             ascending=[False, True]
         )
-
+        view["Classificação"] = view["Q-TRADER SCORE"].apply(
+    lambda s: "Elevada" if s >= 80 else
+    "Intermédia positiva" if s >= 60 else
+    "Intermédia" if s >= 40 else
+    "Baixa"
+        )
         st.dataframe(
             view,
             use_container_width=True,
