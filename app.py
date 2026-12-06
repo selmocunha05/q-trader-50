@@ -327,16 +327,29 @@ for tab, name in zip(
             ["Q-TRADER SCORE", "Símbolo"],
             ascending=[False, True]
         )
+        def cor_classificacao(valor):
+         if valor == "Elevada":
+         return "background-color: #166534; color: white"
+         elif valor == "Intermédia positiva":
+         return "background-color: #86efac; color: black"
+         elif valor == "Intermédia":
+         return "background-color: #facc15; color: black"
+         else:
+         return "background-color: #dc2626; color: white"
         view["Classificação"] = view["Q-TRADER SCORE"].apply(
     lambda s: "Elevada" if s >= 80 else
     "Intermédia positiva" if s >= 60 else
     "Intermédia" if s >= 40 else
     "Baixa"
         )
+        view_estilizada = view.style.applymap(
+    cor_classificacao,
+    subset=["Classificação"]
+        )
         st.dataframe(
-            view,
+            view_estilizada,
             use_container_width=True,
-            hide_index=True
+            =True
         )
 
         st.download_button(
