@@ -342,7 +342,7 @@ for tab, name in zip(
     "Intermédia" if s >= 40 else
     "Baixa"
         )
-        view_estilizada = view.style.applymap(
+        view_estilizada = view.style.map(
     cor_classificacao,
     subset=["Classificação"]
         )
