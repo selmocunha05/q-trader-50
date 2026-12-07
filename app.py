@@ -349,7 +349,7 @@ for tab, name in zip(
         st.dataframe(
             view_estilizada,
             use_container_width=True,
-            =True
+            hide_index=True
         )
 
         st.download_button(
