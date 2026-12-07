@@ -329,13 +329,13 @@ for tab, name in zip(
         )
         def cor_classificacao(valor):
          if valor == "Elevada":
-         return "background-color: #166534; color: white"
+             return "background-color: #166534; color: white"
          elif valor == "Intermédia positiva":
-         return "background-color: #86efac; color: black"
+             return "background-color: #86efac; color: black"
          elif valor == "Intermédia":
-         return "background-color: #facc15; color: black"
+             return "background-color: #facc15; color: black"
          else:
-         return "background-color: #dc2626; color: white"
+             return "background-color: #dc2626; color: white"
         view["Classificação"] = view["Q-TRADER SCORE"].apply(
     lambda s: "Elevada" if s >= 80 else
     "Intermédia positiva" if s >= 60 else
